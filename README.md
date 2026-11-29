@@ -1,99 +1,52 @@
-# AI Print Store - Webflow Export
+# ArtMovementMuseum Print Store
 
-## Overview
-This repository contains a complete Webflow export for the AI Print Store - a collection of over 30+ different art movements beautifully and accurately reproduced as single-edition prints. The site is configured to be hosted at [ai-print-store.august.style](https://ai-print-store.august.style/).
+A static archive of the ArtMovementMuseum print store and the Summer 2024 fashion lookbook, rescued from a Webflow export in April 2025. It is live at [print-shop-fashion.august.style](https://print-shop-fashion.august.style/).
 
-## Site Structure
-- **HTML Files**: All pages exported from Webflow with proper relative paths
-- **Assets**: Images and other media files in the `assets/` directory
-- **CSS/JS**: Webflow-generated styling and scripts
+## What It Was
 
-## Path Fixing Scripts
-This project includes several utility scripts to fix common path issues in Webflow exports:
+  - ArtMovementMuseum sold generated art prints that teach art history through visual immersion.
+  - The store offered 845 single-edition prints across 20+ art movements, with filters for movement, feel, look, and print size. The same prints sold on Etsy and Instagram Shop.
+  - Make.com scenarios ran the listings from Notion databases. Vision and language models wrote each product description and SEO title, and the scenarios pushed them to the Webflow store, Etsy, and Instagram Shop.
+  - The site also holds the Summer 2024 fashion lookbook: 42 pages of AI-generated photoshoots, reworked by hand in Photoshop and styled for 12 personality archetypes.
 
-### replace_image_paths.py
-Fixes relative paths for images, ensuring they work properly across the site. The script handles:
-- Correct relative path calculation based on file depth
-- Proper regex pattern matching for image extensions
-- Replacement in both `src` and `href` attributes
+## What's Here
 
-### fix_nested_image_paths.py
-Dedicated script for dealing with nested directory structures:
-- Calculates proper path depth for each HTML file
-- Fixes malformed URLs like `https://./index.html/`
-- Updates relative paths for deeply nested files
-- Handles both image and link paths
+  + 1,109 HTML pages
+    - `understand-trends/buy-historic-artwork/original-single-edition-prints/`: 845 print pages
+    - `understand-trends/buy-historic-artwork/original-print-series/`: 75 series pages
+    - `understand-trends/buy-historic-artwork/shop-prints-by-aesthetic/`: 71 filter pages
+    - `art-movement-museum/`: 72 catalogue pages
+    - `fashion/lookbook/`: 42 lookbook pages
+    - `index.html`, `about.html`, `contact.html`, and `legal-privacy-terms.html`
+  - `assets/images/`: about 2,900 images, all local
+  - `scripts/rescue/`: the 11 repair scripts, explained by group in their own README
 
-### fix_navigation_links.py
-Fixes navigation issues in deeply nested directories:
-- Corrects home links in the original print series (`/understand-trends/buy-historic-artwork/original-print-series/`) 
-- Fixes navigation in the lookbook section (`/fashion/lookbook/`)
-- Fixes absolute file paths that incorrectly point to `file:///Users/seanivore/Development/index.html/`
-- Ensures About, Contact, and other main navigation links point to the correct locations
-- Replaces incorrect paths like `fashion/lookbook/index.html` with proper `../../../index.html` paths
+## The Rescue
 
-### fix_lookbook_navigation.py
-Specialized script for the complex navigation in the lookbook section:
-- Precisely targets each navigation button by its text content
-- Fixes "Full Site" dropdown menu links (Home Page, Print Shop, Lookbook Cover)
-- Fixes "Made Simple" dropdown menu links (How To Buy the Looks, Table of Contents)
-- Fixes "Trend Watch" dropdown menu links (Season Trends, Art History Inspired Looks, Zodiac Inspired Outfits)
-- Addresses unique path issues for each button with specific patterns and transformations
+The Webflow export arrived without working images or styles. Webflow had stripped the ID prefixes from the image file names, so the pages' references no longer matched the files. Pages in the nested sections resolved their paths from the wrong depth and previewed without CSS.
 
-## How to Test Locally
-1. Open any HTML file directly in your browser
-   - Example: Open `index.html` in Chrome to view the home page
-   - Navigate through the site using the links
+11 Python scripts fixed it in one day, April 15, 2025. They repaired the image paths and ID prefixes, corrected relative paths by folder depth, and fixed the navigation menus, including the lookbook's.
 
-2. Alternative: Run a local web server:
-   ```
-   python3 -m http.server 8000
-   ```
-   Then visit [http://localhost:8000](http://localhost:8000) in your browser
+A November 2026 cleanup made two more repairs. It copied the logo and social icons into the folder the pages load them from. And it made the 42 lookbook pages visible again: each page's `<body>` had waited on a Webflow fade-in that no longer runs.
 
-## Deployment
-The site is configured to deploy to [ai-print-store.august.style](https://ai-print-store.august.style/) using:
-- `CNAME` file for custom domain configuration
-- `_config.yml` for site metadata and settings
+This was one of three Webflow exports rescued the same way. Across the three, 55 Python scripts brought back 1,326 pages:
 
-## Troubleshooting Common Issues
+| Site                                 | Repo            | Scripts | Pages |
+| ------------------------------------ | --------------- | ------- | ----- |
+| 2023 portfolio                       | `webflow-2023`  | 16      | 75    |
+| ArtMovementMuseum store and lookbook | `webflow-store` | 11      | 1,109 |
+| Astrofluenced                        | `astrofluenced` | 28      | 142   |
 
-### Missing Images
-If images are not displaying correctly:
-1. Check browser console for 404 errors
-2. Verify the paths in the HTML source
-3. Run the path fixing scripts if needed:
-   ```
-   python3 replace_image_paths.py
-   ```
+A Framer CMS export from the same pipeline, `framer-cms-lookbook`, holds 499 pages and needed no scripts.
 
-### Navigation Issues
-If links are not working properly:
-1. Ensure relative paths are correct
-2. For deeply nested pages, run:
-   ```
-   python3 fix_nested_image_paths.py
-   ```
-3. For specific navigation menu issues in deep directories:
-   ```
-   python3 fix_navigation_links.py
-   ```
-4. For complex lookbook navigation buttons:
-   ```
-   python3 fix_lookbook_navigation.py
-   ```
+## Run It Locally
 
-### CSS/Style Issues
-Webflow exports include all necessary CSS. If styles aren't applying:
-1. Ensure the browser can access the CSS files
-2. Check for path issues to stylesheets
-3. Verify that you're viewing via an appropriate protocol (http:// rather than file://)
+```bash
+python3 -m http.server 8000
+```
 
-## Content Statistics
-- Total HTML files: Over 1,100
-- Image assets: Nearly 3,000 files
-- Art movements represented: 30+
-- Site structure: Home, categories, product detail pages, and more
+Then open `http://localhost:8000/index.html`. Locally, open pages by their `.html` names. GitHub Pages also serves them without the extension. The repo is about 1.3 GB, almost all of it images.
 
-## License
-All content is proprietary and copyright protected. 
+## Status
+
+Archived. ArtMovementMuseum ran from January 2024 to June 2025. This copy keeps the store and the lookbook as they were.
