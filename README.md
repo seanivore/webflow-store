@@ -27,7 +27,9 @@ The Webflow export arrived without working images or styles. Webflow had strippe
 
 11 Python scripts fixed it in one day, April 15, 2025. They repaired the image paths and ID prefixes, corrected relative paths by folder depth, and fixed the navigation menus, including the lookbook's.
 
-A November 2026 cleanup made two more repairs. It copied the logo and social icons into the folder the pages load them from. And it made the 42 lookbook pages visible again: each page's `<body>` had waited on a Webflow fade-in that no longer runs.
+A November 2026 cleanup made two more repairs. It copied the logo and social icons into the folder the pages load them from. And the 42 lookbook pages now show their content as it loads; before, each page's `<body>` waited on a Webflow fade-in that no longer runs.
+
+The same cleanup removed the AdSense units, because the account is inactive. Lookbook images below the first screen now load lazily.
 
 This was one of three Webflow exports rescued the same way. Across the three, 55 Python scripts brought back 1,326 pages:
 
