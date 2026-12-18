@@ -1,0 +1,8 @@
+{
+  "host": "https://ai.august.style",
+  "mounts": [
+    { "folder": "fashion/lookbook/", "at": "/fashion-lookbooks/original-edition", "front": "summer-2024-cover.html" },
+    { "folder": "", "at": "/art-print-store/original-edition", "front": "index.html" }
+  ],
+  "renamed": { "assets/images/logo-2024-": "assets/images/august-style-logo-2024-" }
+}
