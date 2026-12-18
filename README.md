@@ -1,6 +1,6 @@
 # ArtMovementMuseum Print Store
 
-A static archive of the ArtMovementMuseum print store and the Summer 2024 fashion lookbook, rescued from a Webflow export in April 2025. It is live at [print-shop-fashion.august.style](https://print-shop-fashion.august.style/).
+A static archive of the ArtMovementMuseum print store and the Summer 2024 fashion lookbook, rescued from a Webflow export in April 2025. The store is live at [ai.august.style/art-print-store/original-edition](https://ai.august.style/art-print-store/original-edition), and the lookbook at [ai.august.style/fashion-lookbooks/original-edition](https://ai.august.style/fashion-lookbooks/original-edition).
 
 ## What It Was
 
@@ -20,6 +20,7 @@ A static archive of the ArtMovementMuseum print store and the Summer 2024 fashio
     - `index.html`, `about.html`, `contact.html`, and `legal-privacy-terms.html`
   - `assets/images/`: about 2,900 images, all local
   - `scripts/rescue/`: the 11 repair scripts, explained by group in their own README
+  - `scripts/hosting/`: fits the pages to their addresses on the portfolio
 
 ## The Rescue
 
@@ -41,13 +42,26 @@ This was one of three Webflow exports rescued the same way. Across the three, 55
 
 A Framer CMS export from the same pipeline, `framer-cms-lookbook`, holds 499 pages and needed no scripts.
 
+## Where It Serves
+
+GitHub Pages serves this repo's files at `seanivore.github.io/webflow-store`, and the portfolio (`360-design`) proxies them by rewrite:
+
+  - `/art-print-store/original-edition`: the store, from `index.html`
+  - `/fashion-lookbooks/original-edition`: the lookbook, from `fashion/lookbook/summer-2024-cover.html`
+
+`scripts/hosting/mount.py` fits the pages to those addresses, from `scripts/hosting/mount.json`. Run it after editing or adding a page; `--check` lists what it would change.
+
+  - The front page and the 42 lookbook pages link by absolute path, so they look unstyled in a local preview. Every other page previews as usual.
+  - Links the rescue left pointing at the wrong path are repaired when the file they meant is in the repo.
+  - Each page's canonical link names its address on `ai.august.style`.
+
 ## Run It Locally
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000/index.html`. Locally, open pages by their `.html` names. GitHub Pages also serves them without the extension. The repo is about 1.3 GB, almost all of it images.
+Then open `http://localhost:8000/about.html`. Locally, open pages by their `.html` names. GitHub Pages also serves them without the extension. The repo is about 1.3 GB, almost all of it images.
 
 ## Status
 
