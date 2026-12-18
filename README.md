@@ -44,7 +44,7 @@ A Framer CMS export from the same pipeline, `framer-cms-lookbook`, holds 499 pag
 
 ## Where It Serves
 
-GitHub Pages serves this repo's files at `seanivore.github.io/webflow-store`, and the portfolio (`360-design`) proxies them by rewrite:
+GitHub Pages serves this repo's pages at `seanivore.github.io/webflow-store`, and the CDN serves a copy of its images from `cdn.august.style/media/sites/webflow-store/`. The portfolio (`360-design`) proxies both by rewrite:
 
   - `/art-print-store/original-edition`: the store, from `index.html`
   - `/fashion-lookbooks/original-edition`: the lookbook, from `fashion/lookbook/summer-2024-cover.html`
@@ -54,6 +54,8 @@ GitHub Pages serves this repo's files at `seanivore.github.io/webflow-store`, an
   - The front page and the 42 lookbook pages link by absolute path, so they look unstyled in a local preview. Every other page previews as usual.
   - Links the rescue left pointing at the wrong path are repaired when the file they meant is in the repo.
   - Each page's canonical link names its address on `ai.august.style`.
+
+After adding an image, run `scripts/hosting/upload_media.sh`. GitHub Pages alone isn't enough for the images: about 1 cold request in 300 came back as a 503 (December 2026).
 
 ## Run It Locally
 
