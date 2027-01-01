@@ -15,7 +15,7 @@ A static archive of the ArtMovementMuseum print store and the Summer 2024 fashio
     - `understand-trends/buy-historic-artwork/original-single-edition-prints/`: 845 print pages
     - `understand-trends/buy-historic-artwork/original-print-series/`: 75 series pages
     - `understand-trends/buy-historic-artwork/shop-prints-by-aesthetic/`: 71 filter pages
-    - `art-movement-museum/`: 72 catalogue pages
+    - `art-movement-museum/`: the catalogue, which lists all 845 prints (see below)
     - `fashion/lookbook/`: 42 lookbook pages
     - `index.html`, `about.html`, `contact.html`, and `legal-privacy-terms.html`
   - `assets/images/`: about 2,900 images, all local
@@ -31,6 +31,8 @@ The Webflow export arrived without working images or styles. Webflow had strippe
 A November 2026 cleanup made two more repairs. It copied the logo and social icons into the folder the pages load them from. And the 42 lookbook pages now show their content as it loads; before, each page's `<body>` waited on a Webflow fade-in that no longer runs.
 
 The same cleanup removed the AdSense units, because the account is inactive. Lookbook images below the first screen now load lazily.
+
+In December 2026, `scripts/hosting/rebuild_catalogue.py` rebuilt the catalogue from the print pages. The export had split it over 72 pages that its scripts could no longer join, so the store counted 12 prints and its movement and feel filters came up empty. The catalogue now counts all 845, four of which no list had, and every filter searches them all. Its first page shows 12 and loads the rest from page 2; pages 3 to 71 send a visitor to the catalogue.
 
 This was one of three Webflow exports rescued the same way. Across the three, 55 Python scripts brought back 1,326 pages:
 
